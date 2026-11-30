@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.3] - 2026-12-01
+
+### Improved
+- **New app icon**: refreshed icon in the shared style of Abu's personal apps (deep color, metallic white symbol). Adds real PNG icons (192/512, maskable, 180 apple-touch) so iOS and Android show it properly; the manifest now separates `any` and `maskable`.
+
 ## [1.0.1] - 2025-09-15
 
 ### Added
