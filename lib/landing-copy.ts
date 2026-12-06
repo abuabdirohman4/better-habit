@@ -18,7 +18,7 @@ export const LANDING_COPY = {
             titleAccent: "jadi dirimu yang lebih baik.",
             subtitle:
                 "Pelacak kebiasaan yang tidak cuma centang-centangan. Kamu tetapkan target bulanan, Better Habit yang menghitung streak, persentase keberhasilan, dan menegur kebiasaan yang mulai kamu tinggalkan.",
-            ctaPrimary: "Mulai Sekarang — Gratis",
+            ctaPrimary: "Masuk",
             ctaSecondary: "Lihat cara kerjanya",
         },
         stats: [
@@ -136,7 +136,7 @@ export const LANDING_COPY = {
         finalCta: {
             title: "Kebiasaan hari ini menentukan dirimu tahun depan.",
             body: "Mulai dari satu kebiasaan kecil. Hari ini.",
-            button: "Mulai Sekarang — Gratis",
+            button: "Masuk",
         },
         footer: { tagline: "Bangun kebiasaan kecil, jadi dirimu yang lebih baik." },
     },
@@ -156,7 +156,7 @@ export const LANDING_COPY = {
             titleAccent: "build your better self.",
             subtitle:
                 "A habit tracker that does more than tick boxes. You set the monthly target; Better Habit counts the streak, the success rate, and flags the habits you've quietly stopped doing.",
-            ctaPrimary: "Get Started — Free",
+            ctaPrimary: "Sign In",
             ctaSecondary: "See how it works",
         },
         stats: [
@@ -272,7 +272,7 @@ export const LANDING_COPY = {
         finalCta: {
             title: "The habits you keep today decide who you are next year.",
             body: "Start with one small habit. Today.",
-            button: "Get Started — Free",
+            button: "Sign In",
         },
         footer: { tagline: "Build small habits, build your better self." },
     },
