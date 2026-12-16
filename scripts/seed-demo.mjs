@@ -119,25 +119,10 @@ const WATER_SLOTS = [
     ["20:15", "21:00"],
 ];
 
-async function findDemoUser(supabase, email) {
-    const normalized = email.toLowerCase();
-    for (let page = 1; ; page++) {
-        const { data, error } = await supabase.auth.admin.listUsers({
-            page,
-            perPage: 1000,
-        });
-        if (error) throw error;
-        const users = data?.users ?? [];
-        const match = users.find((u) => u.email?.toLowerCase() === normalized);
-        if (match) return match;
-        if (users.length < 1000) return null;
-    }
-}
-
 async function main() {
     const requiredEnv = [
         "SUPABASE_URL",
-        "SUPABASE_SERVICE_ROLE_KEY",
+        "SUPABASE_ANON_KEY",
         "DEMO_EMAIL",
         "DEMO_PASSWORD",
     ];
@@ -147,7 +132,7 @@ async function main() {
     }
 
     const url = process.env.SUPABASE_URL.trim();
-    const key = process.env.SUPABASE_SERVICE_ROLE_KEY.trim();
+    const key = process.env.SUPABASE_ANON_KEY.trim();
     const demoEmail = process.env.DEMO_EMAIL.trim();
     const demoPassword = process.env.DEMO_PASSWORD;
 
@@ -159,24 +144,10 @@ async function main() {
         auth: { persistSession: false, autoRefreshToken: false },
     });
 
-    const existingUser = await findDemoUser(supabase, demoEmail);
-    let demoId;
-    if (!existingUser) {
-        const { data, error } = await supabase.auth.admin.createUser({
-            email: demoEmail,
-            password: demoPassword,
-            email_confirm: true,
-            user_metadata: { full_name: "Akun Demo" },
-        });
-        if (error) throw error;
-        demoId = data.user.id;
-    } else {
-        const { error } = await supabase.auth.admin.updateUserById(existingUser.id, {
-            password: demoPassword,
-        });
-        if (error) throw error;
-        demoId = existingUser.id;
-    }
+    // Login sebagai akun demo itu sendiri; RLS membatasi semua tulisan ke miliknya.
+    const { data: auth, error: authErr } = await supabase.auth.signInWithPassword({ email: demoEmail, password: demoPassword });
+    if (authErr) throw authErr;
+    const demoId = auth.user.id;
 
     // Hapus data lama milik user demo saja (completions dulu berjaga bila FK tanpa cascade, lalu habits)
     const { error: delCompErr } = await supabase
@@ -497,8 +468,8 @@ async function main() {
 
 main().catch((err) => {
     let message = err instanceof Error ? err.message : err?.message || String(err);
-    if (process.env.SUPABASE_SERVICE_ROLE_KEY) {
-        message = message.replaceAll(process.env.SUPABASE_SERVICE_ROLE_KEY, "[REDACTED]");
+    if (process.env.SUPABASE_ANON_KEY) {
+        message = message.replaceAll(process.env.SUPABASE_ANON_KEY, "[REDACTED]");
     }
     if (process.env.DEMO_PASSWORD) {
         message = message.replaceAll(process.env.DEMO_PASSWORD, "[REDACTED]");
