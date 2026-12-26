@@ -3,9 +3,7 @@ import withPWA from "next-pwa";
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     output: "standalone",
-    experimental: {
-        serverComponentsExternalPackages: ["@prisma/client"],
-    },
+    serverExternalPackages: ["@prisma/client"],
     images: {
         domains: ["your-domain.com"],
         formats: ["image/webp", "image/avif"],
